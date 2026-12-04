@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مين أنا؟ | تحدي الكمبيوتر</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="bg-icons" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <!-- أزرار الصوت (ثابتة في كل الشاشات) -->
+    <div id="audio-controls">
+        <button id="music-btn" class="icon-btn" aria-label="تشغيل/إيقاف الموسيقى" title="الموسيقى">🎵</button>
+        <button id="sfx-btn" class="icon-btn" aria-label="تشغيل/إيقاف المؤثرات" title="المؤثرات الصوتية">🔊</button>
+    </div>
+
+    <div class="game-container" id="game-container">
+
+        <!-- شاشة البداية -->
+        <section id="home-screen" class="screen active">
+            <div class="hero">
+                <div class="orbit" id="orbit" aria-hidden="true"></div>
+                <div class="hero-bot">
+                    <div class="bubble show" id="home-bubble">أهلاً! أنا بوتو 👋<br>مستعد للتحدي؟</div>
+                    <div class="mascot-slot" id="mascot-home"></div>
+                </div>
+            </div>
+            <h1>مين أنا؟</h1>
+            <p class="subtitle">تحدي الكمبيوتر والبرمجة</p>
+            <p class="tagline">اختبر معلوماتك واكتشف عالم التكنولوجيا!</p>
+
+            <div class="home-stats">
+                <div><span id="stat-stars">0</span><small>⭐ نجوم</small></div>
+                <div><span id="stat-total">0</span><small>🏅 مجموع أفضل النتائج</small></div>
+                <div><span id="stat-done">0/5</span><small>✅ مستويات منجزة</small></div>
+            </div>
+
+            <button class="main-btn" id="start-btn">ابدأ المغامرة 🚀</button>
+            <button class="link-btn" id="reset-btn">🗑️ مسح التقدم</button>
+        </section>
+
+        <!-- شاشة اختيار المستوى -->
+        <section id="levels-screen" class="screen">
+            <h2>اختر مستواك 🎯</h2>
+            <p class="muted">اجمع 60% أو أكثر لفتح المستوى التالي</p>
+            <div class="levels-grid" id="levels-grid"></div>
+            <button class="back-btn" id="levels-back">⬅ العودة</button>
+        </section>
+
+        <!-- شاشة اللعبة -->
+        <section id="game-screen" class="screen">
+            <div class="game-top">
+                <button class="back-btn" id="exit-btn">✕ خروج</button>
+                <div class="top-right">
+                    <div class="streak-box hidden" id="streak-box">🔥 <span id="streak">0</span></div>
+                    <div class="score-box">⭐ النقاط: <span id="score">0</span><span class="float-pts" id="float-pts"></span></div>
+                </div>
+            </div>
+
+            <div class="progress-info">
+                <span id="question-number">السؤال 1</span>
+                <span id="progress-text">1 / 8</span>
+            </div>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+
+            <div class="timer-wrap" title="الوقت المتبقي">
+                <div class="timer-bar"><div id="timer-fill"></div></div>
+                <span id="timer-text">20</span>
+            </div>
+
+            <!-- الروبوت + صورة اللغز -->
+            <div class="arena">
+                <div class="mascot-box">
+                    <div class="bubble" id="bubble"></div>
+                    <div class="mascot-slot" id="mascot-game"></div>
+                </div>
+                <div class="q-visual" id="q-visual">
+                    <span class="q-ring"></span>
+                    <div class="q-img silhouette" id="q-img"></div>
+                    <span class="q-mark" id="q-mark">?</span>
+                </div>
+            </div>
+
+            <div class="lifelines">
+                <button class="life-btn" id="fifty-btn">✂️ حذف إجابتين</button>
+                <button class="life-btn" id="skip-btn">⏭️ تخطي</button>
+            </div>
+
+            <div class="hint-box">
+                <h3>💡 التلميحات <small>(كل تلميح = -2 نقطة، وبيوضّح الصورة أكتر)</small></h3>
+                <p id="hint-text"></p>
+                <button class="hint-btn" id="hint-btn">كشف تلميح 🔍</button>
+            </div>
+
+            <div class="question-box">
+                <button class="tts-btn" id="tts-btn" aria-label="اقرأ السؤال بصوت عالٍ" title="اقرأ السؤال">🗣️</button>
+                <h2>مين أنا؟ 🤔</h2>
+                <p id="question-text"></p>
+            </div>
+
+            <div id="answers-container" class="answers-grid"></div>
+
+            <p id="feedback" aria-live="polite"></p>
+            <p id="info-text" class="info-text"></p>
+
+            <button id="next-btn" class="main-btn hidden">السؤال التالي ➜</button>
+            <p class="kbd-tip">⌨️ اختصارات: 1-4 للإجابة • H تلميح • Enter التالي</p>
+        </section>
+
+        <!-- شاشة النتيجة -->
+        <section id="result-screen" class="screen">
+            <div class="hero-bot small">
+                <div class="bubble show" id="result-bubble"></div>
+                <div class="mascot-slot" id="mascot-result"></div>
+            </div>
+            <h1 id="result-title">انتهى التحدي!</h1>
+            <div class="stars" id="result-stars"></div>
+            <p id="result-message"></p>
+
+            <div class="final-score">
+                <span>نتيجتك</span>
+                <h2 id="final-score">0</h2>
+                <small id="new-best" class="new-best hidden">🎉 رقم قياسي جديد!</small>
+            </div>
+
+            <div class="result-grid">
+                <div><b id="res-correct">0</b><small>إجابات صحيحة</small></div>
+                <div><b id="res-acc">0%</b><small>الدقة</small></div>
+                <div><b id="res-streak">0</b><small>أطول سلسلة 🔥</small></div>
+            </div>
+
+            <div id="review" class="review hidden">
+                <h3>📚 راجع الأسئلة اللي فاتتك</h3>
+                <div id="review-list"></div>
+            </div>
+
+            <button class="main-btn" id="retry-btn">العب مرة أخرى 🔄</button>
+            <button class="main-btn alt" id="next-level-btn">المستوى التالي ➜</button>
+            <button class="back-btn" id="result-levels">المستويات</button>
+            <button class="back-btn" id="result-home">الرئيسية 🏠</button>
+        </section>
+
+    </div>
+
+    <div id="countdown" aria-hidden="true"><span id="count-num">3</span></div>
+    <div id="fx-layer" aria-hidden="true"></div>
+
+    <script src="icons.js"></script>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
